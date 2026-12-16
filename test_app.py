@@ -18,6 +18,13 @@ class TestMoodTracker(unittest.TestCase):
         r = self.client.get("/")
         self.assertEqual(r.status_code, 200)
 
+    def test_index_submit_button_bound_to_submit(self):
+        r = self.client.get("/")
+        html = r.get_data(as_text=True)
+        self.assertIn('id="submitBtn"', html)
+        self.assertIn('onclick="submit()"', html)
+        self.assertIn("disabled", html.split('id="submitBtn"')[1].split(">")[0])
+
     def test_record_and_get_moods(self):
         r = self.client.post("/api/moods", json={"score": 5, "note": "great day"})
         self.assertEqual(r.status_code, 201)
